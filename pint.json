@@ -1,0 +1,7 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "function_declaration": { "closure_fn_spacing": "none" },
+        "new_with_parentheses": { "anonymous_class": true, "named_class": true }
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_ohdear",
+  "version": "1.0.0",
+  "description": "Oh Dear admin assets",
+  "license": "MIT",
+  "assets": [
+    {
+      "name": "com_ohdear.fonts",
+      "type": "style",
+      "uri": "com_ohdear/fonts.css"
+    },
+    {
+      "name": "com_ohdear.admin",
+      "type": "style",
+      "uri": "com_ohdear/admin.css",
+      "dependencies": ["com_ohdear.fonts"]
+    },
+    {
+      "name": "com_ohdear.admin",
+      "type": "script",
+      "uri": "com_ohdear/admin.js",
+      "attributes": {"defer": true}
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+    "name": "ohdear/joomla-extension",
+    "description": "Integrates Joomla with Oh Dear monitoring.",
+    "type": "joomla-component",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "OhDear\\Component\\OhDear\\Administrator\\": "extension/administrator/src/",
+            "OhDear\\Component\\OhDear\\Site\\": "extension/site/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OhDear\\Component\\OhDear\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "laravel/pint": "^1.28",
+        "pestphp/pest": "^2.0 || ^3.0 || ^4.0"
+    },
+    "scripts": {
+        "test": "pest",
+        "lint": "pint",
+        "lint-test": "pint --test",
+        "lint-php80": "docker run --rm -v \"$PWD\":/app -w /app php:8.0-cli sh -c '! find extension tests dev -name \"*.php\" -exec php -l {} \\; 2>&1 | grep -v \"^No syntax errors\"'"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

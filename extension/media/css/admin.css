@@ -1,0 +1,2117 @@
+/**
+ * Oh Dear Joomla Extension Admin Styles
+ *
+ * Mirrors the Oh Dear app (ohdear.app): a navy top band, a white page card with the monitor header,
+ * a slate sidebar rail, overview cards with tinted stat cells, and tinted alerts on check pages.
+ * Colours are the app's own palette (tailwind.app.config.js); the names below follow it.
+ */
+
+:root {
+    --ohdear-primary: #ff3900;
+    --ohdear-primary-light: #ff4c19;
+    --ohdear-navy: #0f1725;
+
+    --ohdear-slate-50: #fafcff;
+    --ohdear-slate-100: #f8fbff;
+    --ohdear-slate-150: #f5f8fd;
+    --ohdear-slate-200: #ecf1f9;
+    --ohdear-slate-250: #e1e9f3;
+    --ohdear-slate-300: #ccd7e6;
+    --ohdear-slate-400: #aabace;
+    --ohdear-slate-500: #95a1b7;
+    --ohdear-slate-650: #76849d;
+    --ohdear-slate-700: #65768d;
+    --ohdear-slate-750: #56677d;
+    --ohdear-slate-900: #323c4a;
+    --ohdear-slate-950: #1d242e;
+    --ohdear-heading: #111515;
+
+    --ohdear-gray-150: #f0f0f0;
+
+    --ohdear-ok: #34d399;
+    --ohdear-warn: #f97316;
+    --ohdear-err: #ef4444;
+    --ohdear-pending: #60a5fa;
+
+    --ohdear-link: #3b79e5;
+    --ohdear-link-hover: #639cff;
+
+    --ohdear-denim-950: #222841;
+    --ohdear-denim-850: #333e67;
+
+    --ohdear-shadow-page: 0 10px 30px rgba(15, 36, 61, 0.06);
+    --ohdear-shadow-panel: 0 1px 3px -1px rgba(50, 60, 74, 0.1), 0 4px 12px -4px rgba(50, 60, 74, 0.08);
+
+    --ohdear-sidebar-width: 16rem;
+    --ohdear-content-width: 56rem;
+    --ohdear-transition: 300ms ease-in-out;
+}
+
+/* ============================================================
+   Page shell: navy band, white page card, monitor header
+   ============================================================ */
+.ohdear-admin-page {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ohdear-slate-950);
+    margin: 0;
+    padding: 0 32px 32px;
+    border-radius: 12px;
+    background-color: var(--ohdear-slate-200);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(var(--ohdear-navy), var(--ohdear-navy));
+    background-size: 48px 48px, 48px 48px, 100% 200px;
+    background-repeat: repeat-x, repeat-x, no-repeat;
+    background-position: -1px -1px, -1px -1px, 0 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ohdear-admin-page *,
+.ohdear-admin-page *::before,
+.ohdear-admin-page *::after {
+    box-sizing: border-box;
+}
+
+.ohdear-topbar {
+    display: flex;
+    align-items: center;
+    height: 112px;
+}
+
+.ohdear-topbar__logo {
+    display: block;
+    width: auto;
+    height: 40px;
+}
+
+.ohdear-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--ohdear-shadow-page);
+}
+
+.ohdear-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--ohdear-slate-200);
+}
+
+.ohdear-header__side {
+    flex: 0 0 180px;
+    display: flex;
+}
+
+.ohdear-header__side:last-child {
+    justify-content: flex-end;
+}
+
+.ohdear-header__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ohdear-slate-700);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color var(--ohdear-transition);
+}
+
+.ohdear-header__back:hover,
+.ohdear-header__back:focus {
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-header__back svg {
+    width: 14px;
+    height: 14px;
+}
+
+.ohdear-admin-page .ohdear-header__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #000;
+}
+
+.ohdear-header__title a,
+.ohdear-header__title span:not(.ohdear-status-dot) {
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   Sidebar rail
+   ============================================================ */
+.ohdear-admin-page .layout {
+    display: flex;
+    min-height: 400px;
+    border-bottom-left-radius: 8px;
+    background: linear-gradient(
+        to right,
+        var(--ohdear-slate-150) var(--ohdear-sidebar-width),
+        var(--ohdear-slate-200) var(--ohdear-sidebar-width),
+        var(--ohdear-slate-200) calc(var(--ohdear-sidebar-width) + 1px),
+        transparent calc(var(--ohdear-sidebar-width) + 1px)
+    );
+}
+
+.ohdear-admin-page .sidebar {
+    flex: 0 0 var(--ohdear-sidebar-width);
+    width: var(--ohdear-sidebar-width);
+    align-self: flex-start;
+    position: sticky;
+    top: 0;
+    padding: 32px 12px 32px 20px;
+    white-space: nowrap;
+}
+
+.ohdear-admin-page .sidebar .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ohdear-admin-page .sidebar .menu li {
+    margin: 0;
+}
+
+.ohdear-admin-page .sidebar-group {
+    margin-top: 24px;
+}
+
+.ohdear-admin-page .sidebar-heading {
+    margin: 0;
+    padding: 0 16px 6px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-admin-page .menu__link {
+    position: relative;
+    display: block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: var(--ohdear-slate-750);
+    font-size: 14px;
+    line-height: 21px;
+    text-decoration: none;
+    transition: color var(--ohdear-transition), background-color var(--ohdear-transition), box-shadow var(--ohdear-transition);
+}
+
+.ohdear-admin-page .menu__link:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--ohdear-slate-950);
+    box-shadow: 0 0 0 1px rgba(225, 233, 243, 0.6);
+}
+
+.ohdear-admin-page .menu__link:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.ohdear-admin-page .menu__link:focus-visible {
+    outline: 2px solid var(--ohdear-slate-700);
+    outline-offset: -2px;
+}
+
+/* The current page: a white chip with the panel shadow, and a primary chevron pointing at the page. */
+.ohdear-admin-page .menu__link.is-active,
+.ohdear-admin-page .menu__link.is-active:hover {
+    padding-right: 36px;
+    background: #fff;
+    color: var(--ohdear-slate-950);
+    font-weight: 500;
+    box-shadow: var(--ohdear-shadow-panel), 0 0 0 1px var(--ohdear-slate-250);
+}
+
+.ohdear-admin-page .menu__link.is-active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--ohdear-primary);
+    border-right: 2px solid var(--ohdear-primary);
+    border-radius: 1px;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* Content area */
+.ohdear-admin-page .ohdear-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    position: relative;
+}
+
+/* ============================================================
+   Overview: one row per check, like the checks overview in the app
+   (resources/css/app/components/overview.css)
+   ============================================================ */
+.ohdear-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px;
+}
+
+.ohdear-overview > .ohdear-alert {
+    margin: 0;
+}
+
+.ohdear-overview__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+
+.ohdear-overview__heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-overview__heading--muted {
+    margin-bottom: 12px;
+    color: var(--ohdear-slate-650);
+}
+
+.ohdear-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ohdear-slate-200);
+    color: var(--ohdear-slate-750);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.ohdear-overview__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--ohdear-slate-700);
+    text-decoration: none;
+}
+
+.ohdear-overview__more:hover {
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-overview__disabled {
+    scroll-margin-top: 48px;
+}
+
+.ohdear-overview__disabled:focus {
+    outline: none;
+}
+
+.ohdear-overview-list {
+    container-type: inline-size;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: var(--ohdear-shadow-panel), 0 0 0 1px var(--ohdear-slate-250);
+}
+
+/* Narrow: the name and menu on one line, then the verdict, the details and the time. */
+.ohdear-overview-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 16px 20px;
+    font-size: 11px;
+    line-height: 1.45;
+    transition: background-color var(--ohdear-transition);
+}
+
+.ohdear-overview-row + .ohdear-overview-row {
+    border-top: 1px solid var(--ohdear-slate-250);
+}
+
+.ohdear-overview-row:first-child { border-radius: 8px 8px 0 0; }
+.ohdear-overview-row:last-child { border-radius: 0 0 8px 8px; }
+.ohdear-overview-row:only-child { border-radius: 8px; }
+
+.ohdear-overview-row:has(.ohdear-overview-row__link):hover {
+    background: var(--ohdear-slate-150);
+}
+
+.ohdear-overview-row > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.ohdear-overview-row__name {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-overview-row--disabled .ohdear-overview-row__name {
+    color: var(--ohdear-slate-650);
+}
+
+/* The check name links to its tab and stretches over the whole row, so the row is one click target. */
+.ohdear-overview-row__link,
+.ohdear-overview-row__link:hover,
+.ohdear-overview-row__link:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ohdear-overview-row__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.ohdear-overview-row__link:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.ohdear-overview-row__link:focus-visible::after {
+    outline: 2px solid var(--ohdear-slate-700);
+    outline-offset: -2px;
+}
+
+.ohdear-overview-row__headline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ohdear-slate-900);
+}
+
+.ohdear-overview-row__check {
+    flex: 0 0 auto;
+    width: 10px;
+    color: #10b981;
+}
+
+.ohdear-overview-row__details,
+.ohdear-overview-row__message,
+.ohdear-overview-row__description p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    overflow-wrap: anywhere;
+    color: var(--ohdear-slate-650);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ohdear-overview-row__details.is-issue {
+    color: var(--ohdear-slate-750);
+}
+
+.ohdear-overview-row__checked {
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-pill {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ohdear-pill--red {
+    background: #fef2f2;
+    color: #b91c1c;
+    box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.25);
+}
+
+.ohdear-pill--orange {
+    background: #fff7ed;
+    color: #c2410c;
+    box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.3);
+}
+
+/* The row menu sits above the stretched link, so it gets its own clicks. */
+.ohdear-overview-menu {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    justify-self: end;
+}
+
+/* The same menu at the end of a table row, such as a broken link's actions. */
+.ohdear-row-menu {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* An open menu sits above the menus of the rows below it. */
+.ohdear-overview-menu[open] {
+    z-index: 20;
+}
+
+.ohdear-overview-menu__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--ohdear-slate-700);
+    cursor: pointer;
+    list-style: none;
+}
+
+.ohdear-overview-menu__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.ohdear-overview-menu__toggle svg {
+    width: 16px;
+    fill: currentColor;
+}
+
+.ohdear-overview-menu__toggle:hover,
+.ohdear-overview-menu[open] .ohdear-overview-menu__toggle {
+    background: var(--ohdear-slate-200);
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-overview-menu__toggle:focus-visible {
+    outline: 2px solid var(--ohdear-slate-700);
+    outline-offset: 1px;
+}
+
+.ohdear-overview-menu__items {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 10px 24px -6px rgba(15, 23, 37, 0.18), 0 0 0 1px var(--ohdear-slate-250);
+}
+
+.ohdear-overview-menu__items form {
+    margin: 0;
+}
+
+.ohdear-overview-menu__items a,
+.ohdear-overview-menu__items button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--ohdear-slate-900);
+    font: inherit;
+    font-size: 11px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ohdear-overview-menu__items a:hover,
+.ohdear-overview-menu__items button:hover:not(:disabled) {
+    background: var(--ohdear-slate-150);
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-overview-menu__separated {
+    margin-top: 4px !important;
+    padding-top: 4px;
+    border-top: 1px solid var(--ohdear-slate-200);
+}
+
+.ohdear-overview-menu__items .ohdear-overview-menu__separated button:not(:disabled) {
+    color: #b91c1c;
+}
+
+.ohdear-overview-menu__items button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ohdear-overview-row__description {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    color: var(--ohdear-slate-650);
+}
+
+.ohdear-overview-row__description p {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+.ohdear-overview-row__description a {
+    flex: 0 0 auto;
+    color: var(--ohdear-slate-750);
+    text-decoration: none;
+}
+
+.ohdear-overview-row__description a:hover {
+    color: var(--ohdear-slate-950);
+    text-decoration: underline;
+}
+
+.ohdear-overview-row__enable {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+}
+
+/* The secondary button that sits next to a primary one: its shape and height, so the pair lines up. */
+.ohdear-button-secondary.ohdear-button-secondary--pill {
+    box-sizing: border-box;
+    min-height: 34px;
+    border-radius: 999px !important;
+    padding: 0 16px !important;
+}
+
+/* Wide: the app's desktop columns, name | verdict | details | time | menu. */
+@container (min-width: 720px) {
+    .ohdear-overview-row {
+        grid-template-columns: 190px 170px minmax(0, 1fr) 100px 32px;
+        gap: 0 16px;
+        min-height: 64px;
+        padding: 8px 8px 8px 20px;
+    }
+
+    .ohdear-overview-row > * {
+        grid-row: 1;
+    }
+
+    .ohdear-overview-row__name { grid-column: 1; }
+    .ohdear-overview-row__headline { grid-column: 2; }
+    .ohdear-overview-row__headline:not(:has(+ .ohdear-overview-row__details)) { grid-column: 2 / 4; }
+    .ohdear-overview-row__details { grid-column: 3; }
+    .ohdear-overview-row__message { grid-column: 2 / 4; }
+    .ohdear-overview-row__checked { grid-column: 4; text-align: right; }
+    .ohdear-overview-menu { grid-column: 5; }
+
+    .ohdear-overview-row--disabled {
+        grid-template-columns: 190px minmax(0, 1fr) auto;
+        padding-right: 20px;
+    }
+
+    .ohdear-overview-row--disabled .ohdear-overview-row__description { grid-column: 2; }
+    .ohdear-overview-row--disabled .ohdear-overview-row__enable { grid-column: 3; }
+}
+
+/* Status dots */
+.ohdear-status-dot {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+}
+
+.ohdear-status--ok { background: var(--ohdear-ok); }
+.ohdear-status--warn { background: var(--ohdear-warn); }
+.ohdear-status--err { background: var(--ohdear-err); }
+.ohdear-status--pending { background: var(--ohdear-pending); }
+.ohdear-status--errored { background: var(--ohdear-slate-500); }
+.ohdear-status--off { background: #dfe3ea; }
+
+/* ============================================================
+   Sections (check pages and settings)
+   ============================================================ */
+.ohdear-section {
+    max-width: var(--ohdear-content-width);
+    padding: 32px;
+    border-bottom: 1px solid var(--ohdear-slate-200);
+}
+
+.ohdear-lighthouse-panels > section.ohdear-section:last-child,
+.ohdear-check-panels > section.ohdear-section:last-child,
+.ohdear-check-panels > form:last-child .ohdear-section,
+.ohdear-content > .ohdear-section:last-child {
+    border-bottom: none;
+}
+
+/* Settings keeps a plain page title above its sections. */
+.ohdear-page-header {
+    max-width: var(--ohdear-content-width);
+    padding: 32px 32px 0;
+}
+
+.ohdear-page-header__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ohdear-admin-page .ohdear-page-title {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-content > .ohdear-alert {
+    max-width: calc(var(--ohdear-content-width) - 64px);
+    margin: 16px 32px 0;
+}
+
+.ohdear-check-section__head,
+.ohdear-app-health__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ohdear-app-health__header-text {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.ohdear-check-section__head {
+    margin-bottom: 16px;
+}
+
+.ohdear-admin-page .ohdear-check-section__title,
+.ohdear-admin-page .ohdear-lighthouse-section__title {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-check-section__lead {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-app-health__header + .ohdear-table,
+.ohdear-app-health__header + .ohdear-alert,
+.ohdear-app-health__header + .ohdear-check-section__lead,
+.ohdear-app-health__header + .ohdear-empty-state {
+    margin-top: 20px;
+}
+
+/* Counts next to a section title, such as "1 found" */
+.ohdear-check-pill,
+.ohdear-lighthouse-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ohdear-gray-150);
+    color: var(--ohdear-slate-750);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.ohdear-lighthouse-pill--danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.ohdear-check-disabled {
+    font-size: 13px;
+    color: var(--ohdear-slate-500);
+}
+
+/* ============================================================
+   Alerts: a faint tint and ring, neutral text, a coloured icon
+   ============================================================ */
+.ohdear-alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ohdear-slate-900);
+    background: rgba(254, 252, 232, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(202, 138, 4, 0.2);
+}
+
+.ohdear-alert--error {
+    --ohdear-alert-icon-color: #ef4444;
+    background: rgba(254, 242, 242, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.15);
+}
+
+.ohdear-alert--warning {
+    --ohdear-alert-icon-color: #eab308;
+    background: rgba(254, 252, 232, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(202, 138, 4, 0.2);
+}
+
+.ohdear-alert--success {
+    --ohdear-alert-icon-color: #10b981;
+    background: rgba(236, 253, 245, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.2);
+}
+
+.ohdear-alert--info {
+    --ohdear-alert-icon-color: #0ea5e9;
+    background: rgba(240, 249, 255, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.15);
+}
+
+.ohdear-alert a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.ohdear-alert--with-icon {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.ohdear-alert__icon {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    background-color: var(--ohdear-alert-icon-color, #eab308);
+    -webkit-mask: var(--ohdear-alert-icon) center / contain no-repeat;
+    mask: var(--ohdear-alert-icon) center / contain no-repeat;
+}
+
+/* Heroicons (mini), the same icons the app's alerts use. */
+.ohdear-alert--error .ohdear-alert__icon {
+    --ohdear-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.ohdear-alert--warning .ohdear-alert__icon {
+    --ohdear-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.ohdear-alert--success .ohdear-alert__icon {
+    --ohdear-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.ohdear-alert--info .ohdear-alert__icon {
+    --ohdear-alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.ohdear-alert__body {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.ohdear-admin-page .ohdear-alert__title {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-alert__text {
+    margin: 4px 0 0;
+    color: var(--ohdear-slate-750);
+}
+
+.ohdear-admin-page .ohdear-alert__list {
+    margin: 4px 0 0;
+    padding-left: 20px;
+    list-style: disc;
+    color: var(--ohdear-slate-750);
+}
+
+.ohdear-admin-page .ohdear-alert__list li {
+    margin: 4px 0 0;
+}
+
+.ohdear-alert__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 8px;
+    margin-top: 12px;
+}
+
+.ohdear-alert__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    white-space: nowrap;
+    color: var(--ohdear-slate-700);
+    font-variant-numeric: tabular-nums;
+}
+
+.ohdear-alert__meta svg {
+    width: 12px;
+    height: 12px;
+    color: var(--ohdear-slate-500);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+/* Primary actions: the app's pill button. */
+.ohdear-button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ohdear-denim-950) !important;
+    color: #fff !important;
+    border: none !important;
+    box-sizing: border-box;
+    min-height: 34px;
+    border-radius: 9999px !important;
+    padding: 8px 16px !important;
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    transition: background-color var(--ohdear-transition), box-shadow var(--ohdear-transition), transform var(--ohdear-transition);
+}
+
+.ohdear-button-primary:hover {
+    background-color: var(--ohdear-denim-850) !important;
+    box-shadow: 0 0 0 3px rgba(15, 36, 61, 0.1) !important;
+}
+
+.ohdear-button-primary:active {
+    transform: scale(0.96);
+}
+
+/* Secondary actions, such as "Check again": the app's alert action. */
+.ohdear-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #fff !important;
+    color: var(--ohdear-slate-900) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 1px var(--ohdear-slate-300) !important;
+    transition: background-color var(--ohdear-transition);
+}
+
+.ohdear-button-secondary:hover {
+    background-color: var(--ohdear-slate-150) !important;
+}
+
+.ohdear-button-secondary:focus-visible {
+    outline: 2px solid var(--ohdear-slate-700);
+    outline-offset: 2px;
+}
+
+/* Write actions on a read-only connection */
+.ohdear-button-secondary:disabled,
+.ohdear-button-secondary:disabled:hover {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #fff !important;
+}
+
+.ohdear-recheck-form {
+    margin: 0;
+}
+
+.ohdear-inline-form {
+    display: inline;
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+.ohdear-table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.ohdear-table th {
+    padding: 10px 12px;
+    background: var(--ohdear-slate-100);
+    font-size: 0.675rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--ohdear-slate-650);
+}
+
+.ohdear-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--ohdear-slate-200);
+    vertical-align: middle;
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.ohdear-table th.ohdear-text-right,
+.ohdear-table td.ohdear-text-right {
+    text-align: right;
+}
+
+.ohdear-table .ohdear-cell-truncate {
+    max-width: 520px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ohdear-empty-cell {
+    color: var(--ohdear-slate-700);
+}
+
+/* Application health status: a white chip with a coloured dot, like the app. */
+.ohdear-health-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--ohdear-slate-250);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ohdear-slate-900);
+    white-space: nowrap;
+}
+
+.ohdear-health-status-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ohdear-pending);
+}
+
+.ohdear-health-status-pill--ok::before { background: #10b981; }
+.ohdear-health-status-pill--warning::before { background: var(--ohdear-warn); }
+.ohdear-health-status-pill--error::before { background: var(--ohdear-err); }
+
+/* ============================================================
+   Empty states
+   ============================================================ */
+.ohdear-empty-state {
+    padding: 24px;
+    border-radius: 8px;
+    background: var(--ohdear-slate-150);
+    text-align: center;
+}
+
+.ohdear-empty-state p {
+    margin: 0;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-muted-text {
+    padding: 32px;
+    color: var(--ohdear-slate-700);
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.ohdear-form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ohdear-slate-950);
+}
+
+.ohdear-input {
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--ohdear-slate-300) !important;
+    border-radius: 6px !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: var(--ohdear-slate-950);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    transition: border-color var(--ohdear-transition), box-shadow var(--ohdear-transition) !important;
+}
+
+.ohdear-input:focus {
+    border-color: var(--ohdear-slate-500) !important;
+    box-shadow: 0 0 0 3px var(--ohdear-slate-200) !important;
+    outline: none !important;
+}
+
+.ohdear-input--full {
+    max-width: 100%;
+}
+
+.ohdear-field-group {
+    margin-top: 24px;
+}
+
+.ohdear-field-group--tight {
+    margin-top: 16px;
+}
+
+.ohdear-field-hint {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ohdear-checkbox-label {
+    font-size: 14px;
+    color: var(--ohdear-slate-900);
+}
+
+.ohdear-button-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ============================================================
+   Onboarding
+   ============================================================ */
+.ohdear-onboarding {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 48px;
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+    box-shadow: var(--ohdear-shadow-panel), 0 0 0 1px var(--ohdear-slate-250);
+}
+
+.ohdear-onboarding h1 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-onboarding p {
+    margin-bottom: 32px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-onboarding a {
+    color: var(--ohdear-link);
+}
+
+.ohdear-onboarding a:hover {
+    color: var(--ohdear-link-hover);
+}
+
+.ohdear-onboarding-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* The two onboarding choices are a pair, so the secondary takes the primary's lettering. */
+.ohdear-onboarding-options .ohdear-button-secondary {
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+}
+
+.ohdear-admin-page--centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ohdear-onboarding__logo {
+    margin-bottom: 32px;
+}
+
+.ohdear-onboarding__logo img {
+    display: block;
+}
+
+.ohdear-onboarding__footnote {
+    margin-top: 48px;
+    font-size: 14px;
+    color: var(--ohdear-slate-700);
+}
+
+/* ============================================================
+   Broken links table pieces
+   ============================================================ */
+.ohdear-broken-link-source {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    color: var(--ohdear-slate-650);
+}
+
+/* Where a link lives when that is a template or pattern rather than the page it was found on. */
+.ohdear-broken-link-location {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--ohdear-slate-650);
+}
+
+.ohdear-broken-link-url {
+    display: block;
+    font-weight: 500;
+    color: var(--ohdear-slate-950);
+    word-break: break-all;
+}
+
+.ohdear-broken-link-action {
+    padding: 0;
+    margin-left: 8px;
+    border: none;
+    background: none;
+    font-size: 14px;
+    color: var(--ohdear-slate-700);
+    cursor: pointer;
+    transition: color var(--ohdear-transition);
+}
+
+.ohdear-broken-link-action:hover {
+    color: var(--ohdear-slate-950);
+}
+
+/* Ignore on its own, for a link the extension cannot edit, in the app's dark grey. */
+.ohdear-broken-link-action--ignore {
+    font-weight: 500;
+    color: #374151;
+}
+
+.ohdear-broken-link-action--ignore:hover {
+    color: #111827;
+}
+
+.ohdear-broken-link-action:disabled,
+.ohdear-broken-link-action:disabled:hover {
+    opacity: 0.5;
+    color: var(--ohdear-slate-700);
+    cursor: not-allowed;
+}
+
+/* Inline raw code tag (matches ohdear app inline-raw) */
+.ohdear-inline-raw {
+    display: inline-block;
+    padding: 2px 6px 3px;
+    border-radius: 4px;
+    background: var(--ohdear-slate-150);
+    box-shadow: inset 0 0 0 1px var(--ohdear-slate-250);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ohdear-slate-900);
+}
+
+/* Status code pills (matches ohdear app response-code component) */
+.ohdear-status-code-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.ohdear-status-code-pill--green {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.ohdear-status-code-pill--blue {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.ohdear-status-code-pill--orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.ohdear-status-code-pill--red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ============================================================
+   Lighthouse
+   ============================================================ */
+.ohdear-lighthouse-section__head {
+    margin-bottom: 24px;
+}
+
+.ohdear-lighthouse-scores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 1.25rem;
+}
+
+.ohdear-lighthouse-score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: center;
+}
+
+.ohdear-lighthouse-score-ring {
+    --score-color: #94a3b8;
+    --score-fill-color: #f8fafc;
+    position: relative;
+    width: 112px;
+    height: 112px;
+}
+
+.ohdear-lighthouse-score-ring__surface {
+    position: absolute;
+    inset: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--score-fill-color);
+}
+
+.ohdear-lighthouse-score-ring__chart {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ohdear-lighthouse-score-ring__circle {
+    stroke: var(--score-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    animation: ohdear-lighthouse-progress 1s ease-out forwards;
+}
+
+@keyframes ohdear-lighthouse-progress {
+    0% {
+        stroke-dasharray: 0 100;
+    }
+}
+
+.ohdear-lighthouse-score-ring__value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.125rem;
+    font-weight: 480;
+    line-height: 1;
+    color: var(--score-color);
+}
+
+.ohdear-lighthouse-score-card__label {
+    font-size: 0.8125rem;
+    font-weight: 460;
+    line-height: 1.45;
+    color: #0f172a;
+}
+
+.ohdear-lighthouse-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem 2.5rem;
+}
+
+.ohdear-lighthouse-metric-card {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    min-height: 100%;
+}
+
+.ohdear-lighthouse-metric-card__marker {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    margin-top: 0.45rem;
+    flex: 0 0 auto;
+}
+
+.ohdear-lighthouse-metric-card__marker.is-ok {
+    background: #10b981;
+}
+
+.ohdear-lighthouse-metric-card__marker.is-danger {
+    background: #ef4444;
+}
+
+.ohdear-lighthouse-metric-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ohdear-lighthouse-metric-card__label-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.ohdear-lighthouse-metric-card__label {
+    font-size: 0.8125rem;
+    font-weight: 460;
+    line-height: 1.45;
+    color: #0f172a;
+}
+
+.ohdear-lighthouse-help {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    color: #94a3b8;
+    flex: 0 0 auto;
+    cursor: help;
+}
+
+.ohdear-lighthouse-help svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ohdear-lighthouse-metric-card__value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 540;
+    line-height: 1.35;
+}
+
+.ohdear-lighthouse-metric-card__value.is-ok {
+    color: #047857;
+}
+
+.ohdear-lighthouse-metric-card__value.is-danger {
+    color: #b91c1c;
+}
+
+/* ============================================================
+   Recheck / action toast
+   ============================================================ */
+.ohdear-dialog {
+    /* Native <dialog> styling for confirmations */
+    border: 0;
+    border-radius: 8px; /* rounded-lg in tailwind */
+    padding: 0; /* padding is handled by children */
+    width: 384px; /* max-w-sm in tailwind */
+    max-width: calc(100% - 32px);
+    background: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    animation: ohdear-fade-in 160ms ease-out;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    left: auto;
+    margin: 0;
+    outline: none;
+    overflow: hidden;
+    pointer-events: auto;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.ohdear-dialog__content {
+    padding: 16px; /* p-4 in tailwind */
+}
+
+.ohdear-dialog__layout {
+    display: flex;
+    align-items: flex-start;
+}
+
+.ohdear-dialog__icon-wrapper {
+    flex-shrink: 0;
+}
+
+.ohdear-dialog__icon-wrapper svg {
+    width: 24px; /* w-6 */
+    height: 24px; /* h-6 */
+}
+
+.ohdear-dialog.is-ok .ohdear-dialog__icon-wrapper svg { color: #10b981; } /* emerald-400 */
+.ohdear-dialog.is-warn .ohdear-dialog__icon-wrapper svg { color: #fbbf24; } /* orange-400 */
+.ohdear-dialog.is-fail .ohdear-dialog__icon-wrapper svg { color: #ef4444; } /* red-500 */
+.ohdear-dialog.is-info .ohdear-dialog__icon-wrapper svg { color: #0ea5e9; } /* sky-600 */
+
+.ohdear-dialog__text {
+    margin-left: 12px; /* ml-3 */
+    flex: 1 1 0%; /* flex-1 */
+    padding-top: 2px; /* pt-0.5 */
+}
+
+.ohdear-dialog__title {
+    display: block;
+    margin: 0;
+    font-size: 0.875rem; /* text-sm equivalent? actually font-medium text-gray-900 */
+    font-weight: 500;
+    color: #111827; /* gray-900 */
+    line-height: 1.25rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ohdear-dialog__desc {
+    margin: 4px 0 0 0; /* mt-1 */
+    font-size: 0.875rem; /* text-sm */
+    color: #4b5563; /* gray-600 */
+    line-height: 1.25rem;
+}
+
+.ohdear-dialog__close {
+    margin-left: 16px; /* ml-4 */
+    flex-shrink: 0;
+    display: flex;
+}
+
+.ohdear-dialog__close-btn {
+    display: inline-flex;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px; /* rounded-md */
+    color: #9ca3af; /* gray-400 */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.ohdear-dialog__close-btn:hover {
+    color: #6b7280; /* gray-500 */
+}
+
+.ohdear-dialog__close-btn svg {
+    width: 20px; /* w-5 */
+    height: 20px; /* h-5 */
+}
+
+@keyframes ohdear-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.ohdear-dialog::backdrop {
+    /* No dark overlay for toast-style dialog */
+    background: transparent;
+}
+
+/* ============================================================
+   Confirmation dialog: a centred modal like the app's, in place of confirm()
+   ============================================================ */
+.ohdear-confirm {
+    width: 448px;
+    max-width: calc(100% - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ohdear-slate-950);
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 37, 0.15), 0 8px 10px -6px rgba(15, 23, 37, 0.1), 0 0 0 1px var(--ohdear-slate-250);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.ohdear-confirm[open] {
+    animation: ohdear-fade-in 160ms ease-out;
+}
+
+.ohdear-confirm::backdrop {
+    background: rgba(15, 23, 37, 0.45);
+}
+
+.ohdear-confirm__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 24px;
+}
+
+.ohdear-confirm__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.ohdear-confirm__icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ohdear-confirm__title {
+    margin: 2px 0 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-confirm__text {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-confirm__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.ohdear-button-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #dc2626;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: background-color var(--ohdear-transition);
+}
+
+.ohdear-button-danger:hover {
+    background: #b91c1c;
+}
+
+.ohdear-button-danger:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+
+/* Check report pages */
+.ohdear-subtle {
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+
+.ohdear-stats > div {
+    padding: 12px 16px;
+    border: 1px solid var(--ohdear-slate-250);
+    border-radius: 8px;
+    background: var(--ohdear-slate-50);
+}
+
+.ohdear-stats dt {
+    font-size: 12px;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-stats dd {
+    margin: 4px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ohdear-heading);
+}
+
+.ohdear-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 12px 0 0;
+}
+
+.ohdear-details dt {
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ohdear-checklist,
+.ohdear-port-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ohdear-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.ohdear-checklist li.is-failed {
+    color: var(--ohdear-err);
+}
+
+.ohdear-port-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Certificate health */
+.ohdear-cert-checks__summary,
+.ohdear-cert-chain__verdict,
+.ohdear-disclosure summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    font-weight: 500;
+}
+
+.ohdear-cert-checks__summary.is-failed,
+.ohdear-cert-chain__verdict.is-failed {
+    color: var(--ohdear-err);
+}
+
+.ohdear-cert-checks {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ohdear-slate-200);
+}
+
+.ohdear-cert-checks li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 16rem) 1fr;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--ohdear-slate-200);
+}
+
+.ohdear-cert-checks li:last-child {
+    border-bottom: 0;
+}
+
+.ohdear-cert-checks__label {
+    font-weight: 500;
+}
+
+.ohdear-cert-checks__message {
+    color: var(--ohdear-slate-750);
+    overflow-wrap: anywhere;
+}
+
+.ohdear-disclosure summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.ohdear-disclosure summary::-webkit-details-marker {
+    display: none;
+}
+
+.ohdear-disclosure summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-left: 4px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.15s ease;
+}
+
+.ohdear-disclosure[open] summary::after {
+    transform: rotate(-135deg) translateY(-2px);
+}
+
+.ohdear-cert-domains {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+}
+
+.ohdear-cert-domains li {
+    margin: 0 0 2px;
+}
+
+.ohdear-admin-page .ohdear-cert-changes__title {
+    margin-top: 28px;
+    font-size: 16px;
+}
+
+.ohdear-cert-changes {
+    margin: 12px 0 0;
+}
+
+.ohdear-cert-changes > div {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) 1fr 1fr;
+    gap: 6px 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--ohdear-slate-200);
+}
+
+.ohdear-cert-changes > div:last-child {
+    border-bottom: 0;
+}
+
+.ohdear-cert-changes dt {
+    font-weight: 500;
+}
+
+.ohdear-cert-changes dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ohdear-cert-changes dd span {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-cert-chain__verdict {
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--ohdear-slate-200);
+}
+
+.ohdear-cert-chain__verdict span:nth-child(2) {
+    flex: 1;
+}
+
+.ohdear-cert-chain__count {
+    font-weight: 400;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-cert-chain {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ohdear-cert-chain li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0 0 16px;
+}
+
+.ohdear-cert-chain__number {
+    flex: 0 0 24px;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-cert-chain__body {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    margin-left: calc(var(--ohdear-chain-depth, 0) * 1.5rem);
+    overflow-wrap: anywhere;
+}
+
+/* The elbow that ties a certificate to the one it issued, above it. */
+.ohdear-cert-chain__body.is-issued::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    width: 10px;
+    height: 24px;
+    border-bottom: 1px solid var(--ohdear-slate-300);
+    border-left: 1px solid var(--ohdear-slate-300);
+    border-bottom-left-radius: 6px;
+}
+
+.ohdear-cert-chain__domain {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ohdear-cert-chain__meta {
+    margin-top: 2px;
+    color: var(--ohdear-slate-700);
+}
+
+.ohdear-cert-chain__meta.is-failed,
+.ohdear-cert-chain__warning {
+    color: var(--ohdear-err);
+}
+
+.ohdear-cert-chain__warning {
+    margin: 6px 0 0;
+}
+
+.ohdear-cert-chain__help {
+    padding: 12px 16px;
+    border: 1px dashed #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: var(--ohdear-slate-750);
+}
+
+.ohdear-cert-chain__help p {
+    margin: 0;
+}
+
+.ohdear-cert-chain__help p + p {
+    margin-top: 4px;
+}
+
+@media (max-width: 782px) {
+    .ohdear-cert-checks li {
+        grid-template-columns: 10px 1fr;
+    }
+
+    .ohdear-cert-checks__message {
+        grid-column: 2;
+    }
+
+    .ohdear-cert-changes > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ohdear-break {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* ============================================================
+   Small screens
+   ============================================================ */
+@media (max-width: 960px) {
+    .ohdear-admin-page {
+        margin-right: 10px;
+        padding: 0 12px 12px;
+    }
+
+    .ohdear-header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .ohdear-header__side {
+        flex-basis: auto;
+    }
+
+    .ohdear-header__side:last-child {
+        display: none;
+    }
+
+    .ohdear-admin-page .layout {
+        flex-direction: column;
+        background: none;
+    }
+
+    .ohdear-admin-page .sidebar {
+        position: static;
+        width: 100%;
+        flex-basis: auto;
+        padding: 16px;
+        white-space: normal;
+        background: var(--ohdear-slate-150);
+        border-bottom: 1px solid var(--ohdear-slate-200);
+    }
+
+    .ohdear-overview {
+        padding: 16px;
+    }
+
+    .ohdear-section {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 782px) {
+    .ohdear-alert--with-icon {
+        flex-wrap: wrap;
+    }
+
+    .ohdear-alert__meta {
+        margin-left: 28px;
+    }
+
+    .ohdear-lighthouse-metrics-grid {
+        gap: 24px;
+    }
+
+    .ohdear-lighthouse-score-ring {
+        width: 96px;
+        height: 96px;
+    }
+
+    .ohdear-lighthouse-score-ring__value {
+        font-size: 1.875rem;
+    }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.ohdear-mt-3 { margin-top: 0.75rem; }
+.ohdear-mt-6 { margin-top: 1.5rem; }
+
+/* Shown by the check page poller when new results arrive while someone is busy on the page. */
+.ohdear-poll-notice {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 14px;
+}
+
+.ohdear-poll-notice a {
+    font-weight: 500;
+    color: var(--ohdear-link);
+}
+
+/* ============================================================
+   Joomla administrator template (Atum): it styles every <details> as a card, animates its content, and puts an
+   icon-font glyph before each link that opens in a new tab. The pages bring their own versions of all three.
+   ============================================================ */
+.ohdear-admin-page details {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.ohdear-admin-page details::details-content {
+    opacity: 1;
+    block-size: auto;
+    overflow-y: visible;
+    transition: none;
+}
+
+.ohdear-admin-page details summary {
+    color: inherit;
+}
+
+.ohdear-admin-page .ohdear-disclosure > summary ~ * {
+    padding-block-start: 0;
+}
+
+.ohdear-admin-page a[target="_blank"]::before {
+    content: none;
+    padding: 0;
+}

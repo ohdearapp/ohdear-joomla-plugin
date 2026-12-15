@@ -1,0 +1,59 @@
+# Joomla at https://ohdear-joomla.test, talking to the local Oh Dear at https://ohdear.app.test.
+# JOOMLA picks the major version (default 6): `JOOMLA=5 docker compose up -d --build`. Each version keeps its own
+# files and database, so switching back finds the site as you left it. Run ./dev/install.sh after switching.
+services:
+  joomla:
+    build:
+      context: .
+      args:
+        JOOMLA: ${JOOMLA:-6}
+    image: ohdear-joomla:${JOOMLA:-6}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      JOOMLA_DB_HOST: db
+      JOOMLA_DB_USER: root
+      JOOMLA_DB_PASSWORD: root
+      JOOMLA_DB_NAME: joomla${JOOMLA:-6}
+      OHDEAR_API_BASE: https://ohdear.app.test/api/
+    volumes:
+      - joomla${JOOMLA:-6}:/var/www/html
+    extra_hosts:
+      - "ohdear.app.test:host-gateway"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ohdear-joomla.rule=Host(`ohdear-joomla.test`)"
+      - "traefik.http.routers.ohdear-joomla.entrypoints=websecure"
+      - "traefik.http.routers.ohdear-joomla.tls=true"
+      - "traefik.http.services.ohdear-joomla.loadbalancer.server.port=80"
+      - "traefik.docker.network=ohdear-joomla-shared"
+    networks:
+      - ohdear-joomla-shared
+      - ohdear-joomla
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-proot"]
+      interval: 5s
+      retries: 20
+    networks:
+      - ohdear-joomla
+
+# Named, so `docker compose down` keeps the sites. Only `down -v` removes them.
+volumes:
+  db:
+  joomla4:
+  joomla5:
+  joomla6:
+
+networks:
+  ohdear-joomla-shared:
+    external: true
+  ohdear-joomla:
+    driver: bridge
