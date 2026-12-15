@@ -28,6 +28,9 @@
         "lint-php80": "docker run --rm -v \"$PWD\":/app -w /app php:8.0-cli sh -c '! find extension tests dev -name \"*.php\" -exec php -l {} \\; 2>&1 | grep -v \"^No syntax errors\"'"
     },
     "config": {
+        "platform": {
+            "php": "8.2.0"
+        },
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true

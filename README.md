@@ -99,4 +99,4 @@ composer lint-php80    # php -l on PHP 8.0, in Docker
 composer lint          # Pint
 ```
 
-The extension runs on PHP 8.0, but Pest needs PHP 8.1 or newer, so run the tests on a newer PHP. `lint-php80` is what proves the code still parses on 8.0.
+The extension runs on PHP 8.0, but Pest needs PHP 8.2 or newer, so run the tests on a newer PHP. `lint-php80` is what proves the code still parses on 8.0. CI runs both on every pull request: the tests on PHP 8.2 to 8.4, and the lint on PHP 8.0.
