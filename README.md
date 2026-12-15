@@ -100,3 +100,14 @@ composer lint          # Pint
 ```
 
 The extension runs on PHP 8.0, but Pest needs PHP 8.2 or newer, so run the tests on a newer PHP. `lint-php80` is what proves the code still parses on 8.0. CI runs both on every pull request: the tests on PHP 8.2 to 8.4, and the lint on PHP 8.0.
+
+## Releasing
+
+1. Set the new version in `extension/ohdear.xml` and add it to `CHANGELOG.md`.
+2. Tag the commit with that version, without a `v`: `git tag 1.0.1 && git push origin 1.0.1`.
+
+The release workflow checks the tag matches the manifest, builds the zip, and attaches it to a GitHub release with `updates.xml`. Every installed copy reads that file from the latest release, through the update server in the manifest, and offers the update under System → Update → Extensions. A tag with a hyphen, such as `1.1.0-beta`, becomes a pre-release, which sites never see.
+
+## License
+
+GPL-2.0-or-later, like Joomla itself. The Joomla Extensions Directory lists only GPL extensions.

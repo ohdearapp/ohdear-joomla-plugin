@@ -2,7 +2,7 @@
     "name": "ohdear/joomla-extension",
     "description": "Integrates Joomla with Oh Dear monitoring.",
     "type": "joomla-component",
-    "license": "MIT",
+    "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.0"
     },

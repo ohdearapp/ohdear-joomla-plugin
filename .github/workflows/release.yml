@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get version from tag
+        id: version
+        run: echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+
+      - name: Check the tag matches the manifest version
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          manifest_version=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' extension/ohdear.xml | head -1)
+          if [ "$TAG" != "$manifest_version" ]; then
+            echo "Tag $TAG does not match the version in extension/ohdear.xml ($manifest_version)."
+            exit 1
+          fi
+
+      - name: Build the zip and the update server XML
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          zip=$(./build.sh)
+          ./update-xml.sh "$zip" "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/com_ohdear-${TAG}.zip" > build/updates.xml
+          cat build/updates.xml
+
+      # Joomla sites read updates.xml from the latest release, so a pre-release such as 1.1.0-beta reaches nobody.
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/com_ohdear-${{ steps.version.outputs.tag }}.zip
+            build/updates.xml
+          generate_release_notes: true
+          prerelease: ${{ contains(steps.version.outputs.tag, '-') }}

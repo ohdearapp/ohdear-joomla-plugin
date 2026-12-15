@@ -5,7 +5,7 @@
     <authorUrl>https://ohdear.app</authorUrl>
     <creationDate>2026-12</creationDate>
     <copyright>(C) Oh Dear</copyright>
-    <license>MIT</license>
+    <license>GPL-2.0-or-later</license>
     <version>1.0.0</version>
     <description>COM_OHDEAR_XML_DESCRIPTION</description>
     <namespace path="src">OhDear\Component\OhDear</namespace>
@@ -48,4 +48,9 @@
             <folder>templates</folder>
         </files>
     </administration>
+
+    <!-- The release workflow attaches updates.xml to every GitHub release; "latest" skips pre-releases. -->
+    <updateservers>
+        <server type="extension" priority="1" name="Oh Dear">https://github.com/ohdearapp/ohdear-joomla-plugin/releases/latest/download/updates.xml</server>
+    </updateservers>
 </extension>

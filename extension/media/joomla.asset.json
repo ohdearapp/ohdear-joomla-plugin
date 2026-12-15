@@ -3,7 +3,7 @@
   "name": "com_ohdear",
   "version": "1.0.0",
   "description": "Oh Dear admin assets",
-  "license": "MIT",
+  "license": "GPL-2.0-or-later",
   "assets": [
     {
       "name": "com_ohdear.fonts",
