@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @copyright   (C) 2026 Oh Dear
+ * @license     GNU General Public License version 2 or later; see LICENSE
+ */
+
 namespace OhDear\Component\OhDear\Administrator\Controller;
 
 use Joomla\CMS\MVC\Controller\BaseController;
