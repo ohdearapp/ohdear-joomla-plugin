@@ -139,7 +139,7 @@ class McpClient implements OhDearClient
     /**
      * List the monitors this connection can see. By default that is every
      * monitor in the team picked on the consent screen; users can limit it to
-     * specific monitors afterwards under Connected AI assistants in Oh Dear.
+     * specific monitors afterwards under Connected apps in Oh Dear.
      *
      * @return array{data: ?array<string, mixed>, error: ?array<string, mixed>}
      */

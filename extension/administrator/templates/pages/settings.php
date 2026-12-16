@@ -87,7 +87,7 @@ $updated = ViewHelpers::queryKey('updated');
             <p class="ohdear-field-hint ohdear-mt-3">
                 Disconnecting removes the connection from this site only.
                 To revoke it in Oh Dear as well, remove it under
-                <a href="<?php echo Html::url($appBaseUrl.'/user/connected-apps'); ?>" target="_blank">Connected AI assistants</a>.
+                <a href="<?php echo Html::url($appBaseUrl.'/user/connected-apps'); ?>" target="_blank">Connected apps</a>.
             </p>
         </section>
     </form>

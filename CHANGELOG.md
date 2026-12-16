@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The Settings page links to Oh Dear's **Connected apps** under its current name.
+
 ## 1.0.0
 
 First release, for Joomla 4, 5 and 6 on PHP 8.0 or newer.
