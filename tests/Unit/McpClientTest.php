@@ -195,6 +195,20 @@ test('a write tool hidden from a read-only connection is reported as missing_sco
     expect($result['error'])->toMatchArray(['type' => 'missing_scope', 'status' => 403]);
 });
 
+test('a write refused for the account\'s team role is reported as no_permission', function () {
+    $this->responses = [[
+        'response' => ['code' => 200],
+        'body' => json_encode(['jsonrpc' => '2.0', 'id' => 1, 'result' => [
+            'content' => [['type' => 'text', 'text' => 'Monitor not found or not accessible.']],
+            'isError' => true,
+        ]]),
+    ]];
+
+    $result = $this->client->post('monitors/5/add-to-broken-links-whitelist', ['whitelistUrl' => 'https://example.com/x']);
+
+    expect($result['error'])->toMatchArray(['type' => 'no_permission', 'status' => 403]);
+});
+
 test('a missing read tool stays a generic error', function () {
     $this->responses = [[
         'response' => ['code' => 200],

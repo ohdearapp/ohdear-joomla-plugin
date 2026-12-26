@@ -93,7 +93,11 @@ final class BrokenLinkEditor
         );
 
         if ($result['error'] !== null) {
-            $this->redirectBrokenLinks(($result['error']['type'] ?? '') === 'missing_scope' ? 'ignore_readonly' : 'ignore_fail');
+            $this->redirectBrokenLinks(match ($result['error']['type'] ?? '') {
+                'missing_scope' => 'ignore_readonly',
+                'no_permission' => 'ignore_no_permission',
+                default => 'ignore_fail',
+            });
 
             return;
         }

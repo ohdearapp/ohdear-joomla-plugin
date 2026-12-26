@@ -695,6 +695,15 @@ class McpClient implements OhDearClient
         if (! empty($result['isError'])) {
             Log::error('MCP tool error ('.$tool.'): '.substr($text, 0, 500));
 
+            // Oh Dear refuses a write that the account's team role doesn't allow, such as a guest's, with the same
+            // sentence as for an unknown monitor. The connection could read this monitor, so it means no permission.
+            if (in_array($tool, self::WRITE_TOOLS, true) && str_contains($text, 'not found or not accessible')) {
+                return [
+                    'data' => null,
+                    'error' => ['type' => 'no_permission', 'status' => 403, 'body' => $text],
+                ];
+            }
+
             // Oh Dear allows one requested run per check per interval (1 minute for uptime, an hour for broken links).
             if (preg_match('/request a run for this check every (\d+) minutes?/i', $text, $limit)) {
                 return [

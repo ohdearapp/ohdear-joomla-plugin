@@ -561,6 +561,7 @@ final class Dashboard
         $status = match (true) {
             $error === null => 'ok',
             ($error['type'] ?? '') === 'missing_scope' => 'readonly',
+            ($error['type'] ?? '') === 'no_permission' => 'no_permission',
             ($error['type'] ?? '') === 'rate_limited' => 'limited',
             default => 'fail',
         };
@@ -681,6 +682,7 @@ final class Dashboard
         $status = match (true) {
             $error === null => 'ok',
             ($error['type'] ?? '') === 'missing_scope' => 'readonly',
+            ($error['type'] ?? '') === 'no_permission' => 'no_permission',
             default => 'fail',
         };
         if ($status === 'ok') {

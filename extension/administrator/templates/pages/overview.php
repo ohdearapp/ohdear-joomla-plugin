@@ -33,11 +33,13 @@ $toggleNotices = [
     'enabled' => [
         'ok' => ['success', 'The check is enabled. Its first results will show here once it has run.'],
         'readonly' => ['warning', 'This connection has read-only access, so the check could not be enabled. Reconnect to Oh Dear with write access, or enable it in Oh Dear.'],
+        'no_permission' => ['warning', 'Your role on this Oh Dear team can\'t change checks, so the check could not be enabled. Ask an owner or admin of the team for a role that can manage monitors.'],
         'fail' => ['error', 'We could not enable the check right now. Please try again in a moment, or enable it in Oh Dear.'],
     ],
     'disabled' => [
         'ok' => ['success', 'The check is disabled. It no longer runs or sends alerts, and its history is kept in Oh Dear.'],
         'readonly' => ['warning', 'This connection has read-only access, so the check could not be disabled. Reconnect to Oh Dear with write access, or disable it in Oh Dear.'],
+        'no_permission' => ['warning', 'Your role on this Oh Dear team can\'t change checks, so the check could not be disabled. Ask an owner or admin of the team for a role that can manage monitors.'],
         'fail' => ['error', 'We could not disable the check right now. Please try again in a moment, or disable it in Oh Dear.'],
     ],
 ];

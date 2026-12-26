@@ -27,6 +27,13 @@ if (in_array($dialogStatus, ['readonly', 'ignore_readonly'], true)) {
     $dialogDescription = 'This connection to Oh Dear has read-only access. Reconnect from the extension settings and tick write access on the Oh Dear consent screen to ignore URLs and request rechecks.';
 }
 
+// A write action refused because the account's role on the Oh Dear team, such as guest, doesn't allow changes.
+if (in_array($dialogStatus, ['no_permission', 'ignore_no_permission'], true)) {
+    $dialogIsOk = false;
+    $dialogTitle = 'Your role can\'t change this';
+    $dialogDescription = 'Your Oh Dear account can view this monitor, but its role on the team doesn\'t allow changes. Ask an owner or admin of the team for a role that can manage monitors.';
+}
+
 // Check again refused because Oh Dear allows one requested run per interval, which depends on the check.
 if ($dialogStatus === 'limited') {
     $dialogWaitMinutes = Html::absint(ViewHelpers::queryKey('wait'));
