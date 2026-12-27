@@ -13,6 +13,35 @@ defined('_JEXEC') or exit;
  */
 final class ViewHelpers
 {
+    public const EDIT_ARTICLE_DENIED = 'You need permission to edit this article.';
+
+    public const EDIT_MODULE_DENIED = 'You need permission to edit this module.';
+
+    private static int $lockedCount = 0;
+
+    /**
+     * Shows a button the user may not use, with a tooltip that says why.
+     * It stays visible, so users can see the feature exists.
+     * It has no form, so nothing can submit it.
+     * The inert wrapper keeps clicks and keyboard focus off the inner button.
+     * The server refuses the action too.
+     * This only changes what the user sees.
+     */
+    public static function lockedButton(string $label, string $reason, string $class = ''): string
+    {
+        $tooltipId = 'ohdear-locked-'.(++self::$lockedCount);
+
+        return '<span class="ohdear-locked" role="button" tabindex="0" aria-disabled="true"'
+            .' aria-label="'.Html::e($label).'" aria-describedby="'.$tooltipId.'">'
+            .'<span class="ohdear-locked__control" inert>'
+            .'<button type="button"'.($class !== '' ? ' class="'.Html::e($class).'"' : '').' disabled>'.Html::e($label).'</button>'
+            .'</span>'
+            .'<span class="ohdear-locked__tooltip" role="tooltip" id="'.$tooltipId.'">'
+            .'<strong>Not available</strong> '.Html::e($reason)
+            .'</span>'
+            .'</span>';
+    }
+
     /**
      * A status word or flag from the page URL, such as `recheck=ok`, for showing a notice.
      */

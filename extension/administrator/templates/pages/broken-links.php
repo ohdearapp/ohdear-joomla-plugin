@@ -9,6 +9,7 @@ use OhDear\Component\OhDear\Administrator\Html;
 
 defined('_JEXEC') or exit;
 
+use OhDear\Component\OhDear\Administrator\BrokenLinkLocator;
 use OhDear\Component\OhDear\Administrator\ViewHelpers;
 
 /** @var array $data */
@@ -79,6 +80,8 @@ $foundOnUrlPartial = __DIR__.'/../partials/found-on-url.php';
                     $targetType = $target !== null ? (string) $target['type'] : '';
                     $targetLabel = $target !== null ? (string) $target['label'] : '';
                     $targetShared = $target !== null && ! empty($target['shared']);
+                    $canEdit = $target !== null && ! empty($target['canEdit']);
+                    $lockReason = $targetType === BrokenLinkLocator::TYPE_MODULE ? ViewHelpers::EDIT_MODULE_DENIED : ViewHelpers::EDIT_ARTICLE_DENIED;
                     $editPrompt = $targetShared
                         ? 'New URL for this link in '.$targetLabel.'. This changes every page that uses it.'
                         : 'New URL for this link:';
@@ -113,18 +116,23 @@ $foundOnUrlPartial = __DIR__.'/../partials/found-on-url.php';
                                         <svg viewBox="0 0 20 4" aria-hidden="true"><circle cx="2" cy="2" r="2"/><circle cx="10" cy="2" r="2"/><circle cx="18" cy="2" r="2"/></svg>
                                     </summary>
                                     <div class="ohdear-overview-menu__items">
-                                        <form method="post"
-                                            data-ohdear-edit-prompt="<?php echo Html::e($editPrompt); ?>"
-                                            data-ohdear-edit-url="<?php echo Html::e($url); ?>">
-                                            <?php echo Html::token(); ?>
-                                            <input type="hidden" name="ohdear_edit_link" value="1" />
-                                            <input type="hidden" name="target_type" value="<?php echo Html::e($targetType); ?>" />
-                                            <input type="hidden" name="target_id" value="<?php echo Html::e((string) $targetId); ?>" />
-                                            <input type="hidden" name="crawled_url" value="<?php echo Html::e($url); ?>" />
-                                            <input type="hidden" name="link_text" value="<?php echo Html::e($text); ?>" />
-                                            <input type="hidden" name="replacement_url" value="" />
-                                            <button type="submit" title="Change the link href">Edit URL</button>
-                                        </form>
+                                        <?php if (! $canEdit) { ?>
+                                            <?php echo ViewHelpers::lockedButton('Edit URL', $lockReason); ?>
+                                        <?php } ?>
+                                        <?php if ($canEdit) { ?>
+                                            <form method="post"
+                                                data-ohdear-edit-prompt="<?php echo Html::e($editPrompt); ?>"
+                                                data-ohdear-edit-url="<?php echo Html::e($url); ?>">
+                                                <?php echo Html::token(); ?>
+                                                <input type="hidden" name="ohdear_edit_link" value="1" />
+                                                <input type="hidden" name="target_type" value="<?php echo Html::e($targetType); ?>" />
+                                                <input type="hidden" name="target_id" value="<?php echo Html::e((string) $targetId); ?>" />
+                                                <input type="hidden" name="crawled_url" value="<?php echo Html::e($url); ?>" />
+                                                <input type="hidden" name="link_text" value="<?php echo Html::e($text); ?>" />
+                                                <input type="hidden" name="replacement_url" value="" />
+                                                <button type="submit" title="Change the link href">Edit URL</button>
+                                            </form>
+                                        <?php } ?>
                                         <form method="post">
                                             <?php echo Html::token(); ?>
                                             <input type="hidden" name="ohdear_ignore_url" value="1" />
@@ -135,21 +143,28 @@ $foundOnUrlPartial = __DIR__.'/../partials/found-on-url.php';
                                                 <button type="submit" disabled title="<?php echo Html::e($readOnlyIgnoreTitle); ?>">Ignore in Oh Dear</button>
                                             <?php } ?>
                                         </form>
-                                        <form method="post" class="ohdear-overview-menu__separated">
-                                            <?php echo Html::token(); ?>
-                                            <input type="hidden" name="ohdear_unlink_link" value="1" />
-                                            <input type="hidden" name="target_type" value="<?php echo Html::e($targetType); ?>" />
-                                            <input type="hidden" name="target_id" value="<?php echo Html::e((string) $targetId); ?>" />
-                                            <input type="hidden" name="crawled_url" value="<?php echo Html::e($url); ?>" />
-                                            <input type="hidden" name="link_text" value="<?php echo Html::e($text); ?>" />
-                                            <button type="submit"
-                                                title="<?php echo Html::e($unlinkTitle); ?>"
-                                                <?php if ($targetShared) { ?>
-                                                    data-ohdear-confirm="<?php echo Html::e('Unlink in '.$targetLabel.'?'); ?>"
-                                                    data-ohdear-confirm-text="<?php echo Html::e('This link is in '.$targetLabel.', so '.$unlinkEffect.' on every page that uses it. Modules have no versions, so note the old URL if you may want it back.'); ?>"
-                                                    data-ohdear-confirm-button="Unlink"
-                                                <?php } ?>>Unlink</button>
-                                        </form>
+                                        <?php if (! $canEdit) { ?>
+                                            <div class="ohdear-overview-menu__separated">
+                                                <?php echo ViewHelpers::lockedButton('Unlink', $lockReason); ?>
+                                            </div>
+                                        <?php } ?>
+                                        <?php if ($canEdit) { ?>
+                                            <form method="post" class="ohdear-overview-menu__separated">
+                                                <?php echo Html::token(); ?>
+                                                <input type="hidden" name="ohdear_unlink_link" value="1" />
+                                                <input type="hidden" name="target_type" value="<?php echo Html::e($targetType); ?>" />
+                                                <input type="hidden" name="target_id" value="<?php echo Html::e((string) $targetId); ?>" />
+                                                <input type="hidden" name="crawled_url" value="<?php echo Html::e($url); ?>" />
+                                                <input type="hidden" name="link_text" value="<?php echo Html::e($text); ?>" />
+                                                <button type="submit"
+                                                    title="<?php echo Html::e($unlinkTitle); ?>"
+                                                    <?php if ($targetShared) { ?>
+                                                        data-ohdear-confirm="<?php echo Html::e('Unlink in '.$targetLabel.'?'); ?>"
+                                                        data-ohdear-confirm-text="<?php echo Html::e('This link is in '.$targetLabel.', so '.$unlinkEffect.' on every page that uses it. Modules have no versions, so note the old URL if you may want it back.'); ?>"
+                                                        data-ohdear-confirm-button="Unlink"
+                                                    <?php } ?>>Unlink</button>
+                                            </form>
+                                        <?php } ?>
                                     </div>
                                 </details>
                             <?php } else { ?>
