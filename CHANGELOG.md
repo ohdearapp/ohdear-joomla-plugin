@@ -4,6 +4,7 @@
 
 - The Settings page links to Oh Dear's **Connected apps** under its current name.
 - When your role on the Oh Dear team, such as guest, doesn't allow a change, the dashboard says so, instead of asking you to try again.
+- **Edit URL** and **Unlink** stay visible, greyed out, without edit rights. Hovering one says why.
 
 ## 1.0.0
 

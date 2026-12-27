@@ -66,7 +66,7 @@ While the site is offline (System → Global Configuration → Site Offline), Jo
 
 Settings live in their own table, not in the component's params. Saving the component's Options screen replaces all of its params, which would drop the OAuth tokens.
 
-Joomla doesn't say which article or module a page's link comes from. So the extension searches every article and Custom module for the link, and only offers Edit and Unlink when exactly one of them holds it. Links in menus, other modules and templates only get **Ignore**.
+Joomla doesn't say which article or module a page's link comes from. So the extension searches every article and Custom module for the link, and only offers Edit and Unlink when exactly one of them holds it. Links in menus, other modules and templates only get **Ignore**. Users without edit rights on that article or module see Edit and Unlink greyed out. Hovering or focusing one says which permission is missing.
 
 ## Releasing
 
