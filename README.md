@@ -68,39 +68,6 @@ Settings live in their own table, not in the component's params. Saving the comp
 
 Joomla doesn't say which article or module a page's link comes from. So the extension searches every article and Custom module for the link, and only offers Edit and Unlink when exactly one of them holds it. Links in menus, other modules and templates only get **Ignore**.
 
-## Development
-
-The setup matches the WordPress plugin's: the site runs in Docker behind the Traefik container in the ohdear.app repo, and talks to your local Oh Dear at `https://ohdear.app.test`.
-
-One-time setup:
-
-1. In ohdear.app, create a certificate with mkcert and add it to `docker/traefik/dynamic/tls.yml`:
-   ```bash
-   cd docker/nginx/certs
-   mkcert -cert-file ohdear-joomla.test.pem -key-file ohdear-joomla.test-key.pem \
-     ohdear-joomla.test ohdear-joomla4.test ohdear-joomla5.test
-   ```
-2. Create the network Traefik shares with Joomla, `docker network create ohdear-joomla-shared`, and add it to Traefik's networks in ohdear.app's `compose.yml`. Add the Joomla hosts to the `php` container's `extra_hosts`, so Oh Dear can reach the health endpoint.
-3. Copy `mkcert-rootCA.pem` into `certs/` here, so Joomla trusts `ohdear.app.test`.
-4. Add the hosts to `/etc/hosts`: `127.0.0.1 ohdear-joomla.test ohdear-joomla4.test ohdear-joomla5.test`.
-
-Then:
-
-```bash
-docker compose up -d     # Joomla 6 at https://ohdear-joomla.test
-./dev/install.sh         # installs Joomla and the extension; run it again after every code change
-```
-
-`docker compose --profile older up -d` also starts Joomla 4 (`ohdear-joomla4.test`) and Joomla 5 (`ohdear-joomla5.test`), each with its own database and files. Log in at `/administrator` with `admin` / `admin-password-123`.
-
-```bash
-composer test          # Pest
-composer lint-php80    # php -l on PHP 8.0, in Docker
-composer lint          # Pint
-```
-
-The extension runs on PHP 8.0, but Pest needs PHP 8.2 or newer, so run the tests on a newer PHP. `lint-php80` is what proves the code still parses on 8.0. CI runs both on every pull request: the tests on PHP 8.2 to 8.4, and the lint on PHP 8.0.
-
 ## Releasing
 
 1. Set the new version in `extension/ohdear.xml` and add it to `CHANGELOG.md`.
