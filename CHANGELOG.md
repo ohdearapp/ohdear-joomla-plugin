@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - The Settings page links to Oh Dear's **Connected apps** under its current name.
 - When your role on the Oh Dear team, such as guest, doesn't allow a change, the dashboard says so, instead of asking you to try again.
