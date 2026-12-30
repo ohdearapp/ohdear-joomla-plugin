@@ -18,6 +18,10 @@ defined('_JEXEC') or exit;
  * modules around it, and the URL does not say which one holds the link. So the content of every article and
  * Custom module is searched. A location is only offered when exactly one of them holds the link, so nothing is
  * edited by guesswork.
+ *
+ * A match the user may not edit is still returned, with canEdit false.
+ * The page then shows Unlink and Edit locked, so users can see the feature exists.
+ * One the user may edit wins over one they may not.
  */
 final class BrokenLinkLocator
 {
@@ -29,7 +33,7 @@ final class BrokenLinkLocator
 
     private LinkRewriter $links;
 
-    /** @var array<string, array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool}|null> */
+    /** @var array<string, array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}|null> */
     private array $cache = [];
 
     public function __construct(?LinkRewriter $links = null)
@@ -38,7 +42,7 @@ final class BrokenLinkLocator
     }
 
     /**
-     * @return array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool}|null
+     * @return array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}|null
      */
     public function locate(string $foundOnUrl, string $brokenUrl): ?array
     {
@@ -47,15 +51,32 @@ final class BrokenLinkLocator
         }
 
         if (! array_key_exists($brokenUrl, $this->cache)) {
-            $matches = array_merge($this->findInArticles($brokenUrl), $this->findInModules($brokenUrl));
-            $this->cache[$brokenUrl] = count($matches) === 1 ? $matches[0] : null;
+            $this->cache[$brokenUrl] = self::pick(array_merge($this->findInArticles($brokenUrl), $this->findInModules($brokenUrl)));
         }
 
         return $this->cache[$brokenUrl];
     }
 
     /**
-     * @return list<array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool}>
+     * The only match the user may edit. Failing that, the only match at all, locked.
+     *
+     * @param  list<array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}>  $matches
+     * @return array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}|null
+     */
+    private static function pick(array $matches): ?array
+    {
+        $editable = array_values(array_filter($matches, static function (array $match) {
+            return $match['canEdit'];
+        }));
+        if ($editable !== []) {
+            return count($editable) === 1 ? $editable[0] : null;
+        }
+
+        return count($matches) === 1 ? $matches[0] : null;
+    }
+
+    /**
+     * @return list<array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}>
      */
     private function findInArticles(string $brokenUrl): array
     {
@@ -71,12 +92,13 @@ final class BrokenLinkLocator
         foreach ($db->setQuery($query)->loadObjectList() ?: [] as $article) {
             $id = (int) $article->id;
             $html = $article->introtext.$article->fulltext;
-            if (! $this->links->contains($html, $brokenUrl) || ! self::canEditArticle($id, (int) $article->created_by)) {
+            if (! $this->links->contains($html, $brokenUrl)) {
                 continue;
             }
 
             $title = trim((string) $article->title);
-            $matches[] = self::target(self::TYPE_ARTICLE, $id, 'the '.($title !== '' ? '“'.$title.'” ' : '').'article', false);
+            $label = 'the '.($title !== '' ? '“'.$title.'” ' : '').'article';
+            $matches[] = self::target(self::TYPE_ARTICLE, $id, $label, false, self::canEditArticle($id, (int) $article->created_by));
         }
 
         return $matches;
@@ -85,7 +107,7 @@ final class BrokenLinkLocator
     /**
      * Only Custom modules hold their own HTML; links in menus and other modules come from elsewhere.
      *
-     * @return list<array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool}>
+     * @return list<array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}>
      */
     private function findInModules(string $brokenUrl): array
     {
@@ -102,12 +124,13 @@ final class BrokenLinkLocator
         $matches = [];
         foreach ($db->setQuery($query)->loadObjectList() ?: [] as $module) {
             $id = (int) $module->id;
-            if (! $this->links->contains((string) $module->content, $brokenUrl) || ! self::canEditModule($id)) {
+            if (! $this->links->contains((string) $module->content, $brokenUrl)) {
                 continue;
             }
 
             $title = trim((string) $module->title);
-            $matches[] = self::target(self::TYPE_MODULE, $id, 'the '.($title !== '' ? '“'.$title.'” ' : '').'module', true);
+            $label = 'the '.($title !== '' ? '“'.$title.'” ' : '').'module';
+            $matches[] = self::target(self::TYPE_MODULE, $id, $label, true, self::canEditModule($id));
         }
 
         return $matches;
@@ -150,9 +173,9 @@ final class BrokenLinkLocator
      * $shared is true for a module, which shows on every page it is assigned to. $elsewhere is always true: the
      * page Oh Dear names does not tell which article or module holds the link, so the page says where it is.
      *
-     * @return array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool}
+     * @return array{type: string, id: int, label: string, shared: bool, isButton: bool, elsewhere: bool, canEdit: bool}
      */
-    private static function target(string $type, int $id, string $label, bool $shared): array
+    private static function target(string $type, int $id, string $label, bool $shared, bool $canEdit): array
     {
         return [
             'type' => $type,
@@ -161,6 +184,7 @@ final class BrokenLinkLocator
             'shared' => $shared,
             'isButton' => false,
             'elsewhere' => true,
+            'canEdit' => $canEdit,
         ];
     }
 }

@@ -454,7 +454,9 @@ final class Dashboard
     }
 
     /**
-     * Adds where each broken link can be fixed ('edit_target'), for users who may edit content.
+     * Adds where each broken link can be fixed ('edit_target').
+     * Users who may not edit it still get it.
+     * The page then shows Unlink and Edit locked.
      *
      * @param  array<array-key, mixed>  $rows
      * @return array<array-key, mixed>
